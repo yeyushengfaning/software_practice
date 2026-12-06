@@ -47,6 +47,7 @@ public class PromptConstant {
         """;
 
     public static final String USER_PROMPT = """
+        %s
         请作为我的 AI 恋爱顾问，帮我分析并给出建议。
         
         【我的关系状态】

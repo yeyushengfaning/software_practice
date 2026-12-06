@@ -22,6 +22,12 @@ public class AiServiceImpl implements AiService {
 
     @Override
     public String chat(String sessionId, String message) {
-        return chatClient.prompt().system(SYSTEM_PROMPT + USER_PROMPT).user(message).advisors(SessionAdvisors.session(sessionId)).call().content();
+        if (sessionId == null || sessionId.isBlank()) {
+            throw new IllegalArgumentException("sessionId 不能为空");
+        }
+        if (message == null || message.isBlank()) {
+            throw new IllegalArgumentException("message 不能为空");
+        }
+        return chatClient.prompt().system(SYSTEM_PROMPT).user(USER_PROMPT.formatted(message)).advisors(SessionAdvisors.session(sessionId)).call().content();
     }
 }
