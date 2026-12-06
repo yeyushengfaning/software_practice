@@ -28,7 +28,7 @@ public class ChunkEmbeddingServiceImpl implements ChunkEmbeddingService {
         for(int i = 0; i < chunks.size(); i++) {
             String chunk = chunks.get(i);
             float[] embedding = EmbeddingService.embed(chunk);
-            ChunkEmbeddingResult result = new ChunkEmbeddingResult(i+1, chunk,embedding );
+            ChunkEmbeddingResult result = new ChunkEmbeddingResult(i+1, chunk, embedding);
             results.add(result);
         }
         return results;

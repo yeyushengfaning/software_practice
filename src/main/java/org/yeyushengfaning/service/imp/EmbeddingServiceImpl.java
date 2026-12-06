@@ -1,15 +1,14 @@
 package org.yeyushengfaning.service.imp;
 
+import jakarta.annotation.Resource;
 import org.springframework.ai.embedding.EmbeddingModel;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.yeyushengfaning.service.EmbeddingService;
 
 @Service
 public class EmbeddingServiceImpl implements EmbeddingService {
 
-    // 注入 Spring AI 提供的 Embedding 模型
-    @Autowired
+    @Resource
     private EmbeddingModel embeddingModel;
 
     @Override
