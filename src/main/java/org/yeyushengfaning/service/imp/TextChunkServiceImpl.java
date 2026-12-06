@@ -1,11 +1,10 @@
 package org.yeyushengfaning.service.imp;
 
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.yeyushengfaning.service.TextChunkService;
-
 import java.util.ArrayList;
 import java.util.List;
+
 @Service
 public class TextChunkServiceImpl implements TextChunkService {
     //每个分块最多有多少个字符

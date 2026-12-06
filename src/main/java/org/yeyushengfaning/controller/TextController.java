@@ -1,25 +1,22 @@
 package org.yeyushengfaning.controller;
 
+import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.yeyushengfaning.dto.ChunkEmbeddingResult;
 import org.yeyushengfaning.service.ChunkEmbeddingService;
-import org.yeyushengfaning.service.TextChunkService;
-
 import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/chunk")
 public class TextController {
-    private final TextChunkService textChunkService;
-    private final ChunkEmbeddingService chunkEmbeddingService;
-    public TextController(TextChunkService textChunkService, ChunkEmbeddingService chunkEmbeddingService) {
-        this.textChunkService = textChunkService;
-        this.chunkEmbeddingService = chunkEmbeddingService;
-    }
+
+    @Resource
+    private ChunkEmbeddingService chunkEmbeddingService;
+
     @PostMapping("/test")
     public Map<String, Object> test(@RequestBody Map<String, String> request) {
         String text = request.get("text");
@@ -28,7 +25,7 @@ public class TextController {
         }
 
         List<ChunkEmbeddingResult> chunks = chunkEmbeddingService.splitEmbed(text);
-        return Map.of("originallength", text.length(),
+        return Map.of("originalLength", text.length(),
                 "chunkCount", chunks.size(),
                 "chunks", chunks);
 
